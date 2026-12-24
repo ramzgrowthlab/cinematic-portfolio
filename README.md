@@ -1,5 +1,7 @@
 # Cinematic Portfolio
 
+[![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-FFDD00?style=flat&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/ramz) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE) [![Next.js 16](https://img.shields.io/badge/Next.js-16-6f42c1?logo=nextdotjs&logoColor=white)](https://nextjs.org/) [![Build](https://img.shields.io/github/actions/workflow/status/ramzgrowthlab/cinematic-portfolio/ci.yml?branch=main&label=build)](https://github.com/ramzgrowthlab/cinematic-portfolio/actions/workflows/ci.yml)
+
 A free portfolio website template that tells your career as a scroll story. Visitors fly through a letter of your name, step through your case studies, then watch a 3D car drive to every place you have worked, on a real satellite map.
 
 **[See it live](https://seosearchlight.com/rameez-majeed)** on the portfolio it was made for.
@@ -180,4 +182,4 @@ The car is based on [Car Concept](https://github.com/KhronosGroup/glTF-Sample-As
 
 [Rameez Majeed](https://seosearchlight.com/rameez-majeed), digital marketing specialist, who builds marketing tools with AI. This template was built with Claude Code.
 
-If it helped you, a star helps other people find it. If you publish a site with it, open an issue with the link, I would love to see it.
+If it helped you, a star helps other people find it. If you publish a site with it, open an issue with the link, I would love to see it. You can also [buy me a coffee](https://buymeacoffee.com/ramz).
