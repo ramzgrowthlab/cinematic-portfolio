@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect } from "react";
-import { MAP, STOPS } from "@/content/map";
-import { ELEVATION, VIEW_METRES, WHEELBASE_METRES, type CarPose } from "@/components/three/carGeometry";
+import { createCar, createPlane } from "@/components/motion/vehicles";
+import { STOPS } from "@/content/map";
+import { site } from "@/content/site";
 
 /**
  * Pinned scenes only run where they fit. globals.css uses this exact query to
@@ -14,7 +15,6 @@ const MOTION = "(prefers-reduced-motion: no-preference)";
 /* Letters with a straight stem to fly through, and where the stem sits (0 = left edge, 1 = right edge). */
 const STEMS: Record<string, number> = { I: 0.5, T: 0.5, M: 0.17, N: 0.19, H: 0.19, B: 0.2, D: 0.2, E: 0.22, F: 0.22, K: 0.19, L: 0.22, P: 0.2, R: 0.2 };
 
-const clamp = (value: number, limit: number) => Math.max(-limit, Math.min(limit, value));
 const clamp01 = (value: number) => Math.max(0, Math.min(1, value));
 
 export function MotionProvider({ children }: { children: React.ReactNode }) {
@@ -110,10 +110,10 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
       /* ---- Career: phones and small windows get the card list with a side lane ---- */
       mm.add(`${MOTION} and (max-width: 1099px), ${MOTION} and (max-height: 659px)`, () => {
         const list = one<HTMLElement>("[data-career-cards]");
-        const car = one<HTMLElement>("[data-career-lane-car]");
-        if (list && car) {
-          gsap.to(car, {
-            y: () => list.clientHeight - car.offsetHeight, ease: "none",
+        const small = one<HTMLElement>("[data-career-lane-vehicle]");
+        if (list && small) {
+          gsap.to(small, {
+            y: () => list.clientHeight - small.offsetHeight, ease: "none",
             scrollTrigger: { trigger: list, start: "top 60%", end: "bottom 60%", scrub: 0.4, invalidateOnRefresh: true },
           });
         }
@@ -140,7 +140,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
           const panels = all<HTMLElement>("[data-rail-panel]");
           const scene = gsap.timeline({
             defaults: { ease: "power1.inOut" },
-            scrollTrigger: { trigger: "#hero", start: "top top", end: () => `+=${window.innerHeight * 0.96}`, scrub: 0.35, invalidateOnRefresh: true },
+            scrollTrigger: { trigger: "#hero", start: "top top", end: () => `+=${window.innerHeight * 0.84}`, scrub: 0.35, invalidateOnRefresh: true },
           });
 
           gsap.set(rail, { opacity: 0 });
@@ -161,17 +161,30 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
           morph(one("[data-hero-brand]"), one("[data-rail-brand]"), 0.02, 0.5, true);
           morph(one("[data-hero-cta]"), one("[data-rail-cta]"), 0.08, 0.46, true);
           all<HTMLElement>("[data-hero-stat]").forEach((stat) => morph(stat, one(`[data-rail-stat='${stat.dataset.heroStat}']`), 0.05, 0.48, true));
+          // The GitHub card folds down to its icon and tucks in behind the one in the rail.
+          const github = one<HTMLElement>("[data-hero-github]");
+          const railGithub = one<HTMLElement>("[data-rail-github]");
+          if (github && railGithub) {
+            const from = github.getBoundingClientRect();
+            const to = railGithub.getBoundingClientRect();
+            scene
+              .fromTo(github, { clipPath: "inset(0px 0px 0px 0px round 12px)" }, { clipPath: `inset(0px ${from.width - from.height}px 0px 0px round 6px)`, duration: 0.3 }, 0.05)
+              .to(github, { x: to.left - (from.left - box.left), y: to.top - (from.top - box.top), scale: to.height / from.height, transformOrigin: "top left", duration: 0.48 }, 0.05);
+          }
           all<HTMLElement>("[data-hero-nav-item]").forEach((item, index) => morph(item, one(`[data-rail-nav-item='${item.dataset.heroNavItem}']`), 0.04 + index * 0.012, 0.44, false));
 
           scene
-            .to(word, { scale: 52, transformOrigin: aim, duration: 0.86, ease: "power3.in" }, 0.1)
-            .to("[data-hero-deep]", { opacity: 1, duration: 0.34, ease: "none" }, 0.36)
+            .to(word, { scale: 52, transformOrigin: aim, duration: 0.74, ease: "power3.in" }, 0.1)
+            .to("[data-hero-deep]", { opacity: 1, duration: 0.3, ease: "none" }, 0.3)
             .to("[data-hero-portrait]", { yPercent: 34, scale: 0.94, opacity: 0, duration: 0.5, ease: "power1.in" }, 0.04)
             .to("[data-hero-title] > *:not(.hero-actions), [data-hero-cv]", { x: -120, opacity: 0, duration: 0.3, ease: "power1.in" }, 0)
-            .to("[data-hero-flood]", { opacity: 1, duration: 0.12, ease: "none" }, 0.84)
+            .to("[data-hero-flood]", { opacity: 1, duration: 0.1, ease: "none" }, 0.66)
             .to(rail, { opacity: 1, duration: 0.12 }, 0.52)
             .from(panels, { y: 14, duration: 0.16, stagger: 0.02 }, 0.52)
-            .to("[data-hero-brand], [data-hero-stat], [data-hero-nav-item], [data-hero-cta]", { opacity: 0, duration: 0.08 }, 0.56);
+            .to("[data-hero-brand], [data-hero-stat], [data-hero-github], [data-hero-nav-item], [data-hero-cta]", { opacity: 0, duration: 0.08 }, 0.56)
+            .fromTo("[data-work-intro] > *", { opacity: 0 }, { opacity: 1, duration: 0.08, stagger: 0.07, ease: "none" }, 0.54);
+          // The work heading rises over the zoom, so it needs the stage to show through until it lands.
+          gsap.set(".work", { backgroundColor: "transparent" });
         }
 
         /* 2. Case studies: each demo plays while its panel is pinned, then the next panel covers it. */
@@ -211,15 +224,15 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
           }
         });
 
-        /* 3. Career map: the scroll drives the car. */
+        /* 3. Career map: the scroll moves the plane or the car. */
         const track = one<HTMLElement>("[data-career-track]");
         const route = one<SVGPathElement>("[data-career-route]");
-        const car = one<HTMLElement>("[data-journey-vehicle]");
+        const element = one<HTMLElement>("[data-journey-vehicle]");
         const map = one<HTMLElement>(".career-map");
         const cards = all<HTMLElement>("[data-career-card]");
         const stops = all<HTMLElement>("[data-career-stop]");
         const finish = one<HTMLElement>("[data-career-finish]");
-        if (track && route && car && map && finish && STOPS.length > 1) {
+        if (track && route && element && map && finish && STOPS.length > 1) {
           const last = STOPS.length - 1;
           const length = route.getTotalLength();
           // Where along the path does each stop sit?
@@ -234,7 +247,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
             return best / 600;
           });
 
-          // How much of the pinned scroll each stop and each drive takes. Longer roads get more.
+          // How much of the pinned scroll each stop and each leg takes. Longer legs get more.
           const HOLDS = STOPS.map((_, i) => (i === 0 ? 1.1 : i === last ? 1.3 : 0.9));
           const share = stopAt.slice(1).map((at, i) => at - stopAt[i]);
           const LEGS = share.map((size) => 0.45 + size * 2);
@@ -250,7 +263,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
             while (index < last && progress >= holdStart[index + 1]) index++;
             const leg = index < last ? clamp01((progress - holdEnd[index]) / (holdStart[index + 1] - holdEnd[index])) : 0;
             const along = index < last ? stopAt[index] + (stopAt[index + 1] - stopAt[index]) * ease(leg) : 1;
-            // On a very long drive the card steps aside so the road is clear.
+            // On a very long leg the card steps aside so the view is clear.
             const card = share[index] > 0.42 && leg > 0.08 && leg < 0.8 ? -1 : leg > 0.6 ? index + 1 : index;
             return { index: leg > 0.6 ? index + 1 : index, card, along };
           };
@@ -259,67 +272,13 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
           let shown = -1;
           let shownCard = -2;
 
-          /* The scroll sets where the car should be; the car then gets there like a
-             car: it has weight, so it pulls away, leans into bends and brakes. */
-          const sim = { at: 0, speed: 0, steer: 0, roll: 0, pitch: 0, brake: 0 };
-          let goal = 0;
-          let parked = false;
-          const heading = (from: number, to: number) => {
-            const a = route.getPointAtLength(Math.max(0, from));
-            const b = route.getPointAtLength(Math.min(length, to));
-            return { dx: b.x - a.x, dy: b.y - a.y };
-          };
-          const angle = ({ dx, dy }: { dx: number; dy: number }) => Math.atan2(dx, dy / Math.sin(ELEVATION));
-          const draw = () => {
-            const point = route.getPointAtLength(sim.at);
-            const perMetre = (car.offsetWidth / VIEW_METRES) * (MAP.width / Math.max(1, map.clientWidth));
-            gsap.set(route, { strokeDashoffset: length - sim.at });
-            gsap.set(car, { x: (point.x / MAP.width) * map.clientWidth, y: (point.y / MAP.height) * map.clientHeight });
-            car.dataset.placed = "true";
-            const { dx, dy } = heading(sim.at - 20, sim.at + 20);
-            const pose: CarPose = { dx, dy, steer: sim.steer, roll: sim.roll, pitch: sim.pitch, brake: sim.brake, travel: sim.at / perMetre };
-            window.dispatchEvent(new CustomEvent("portfolio:car-pose", { detail: pose }));
-            return perMetre;
-          };
-          let perMetre = 1;
-          const step = (_time: number, delta: number) => {
-            if (parked) return;
-            const dt = Math.min(delta, 50) / 1000;
-            const pull = 6.5;
-            let push = 0;
-            // Two half steps keep the spring steady on slow frames.
-            for (let i = 0; i < 2; i++) {
-              push = pull * pull * (goal - sim.at) - 2 * pull * sim.speed;
-              sim.speed += (push * dt) / 2;
-              sim.at += (sim.speed * dt) / 2;
-            }
-            sim.at = Math.max(0, Math.min(length, sim.at));
+          // The scroll sets where the vehicle should be; vehicles.ts decides how it gets there.
+          const vehicle = (site.vehicle === "car" ? createCar : createPlane)({ gsap, element, route, map });
 
-            const before = angle(heading(sim.at - 30, sim.at));
-            const after = angle(heading(sim.at, sim.at + 30));
-            const inside = sim.at > 30 && sim.at < length - 30;
-            const bend = inside ? Math.atan2(Math.sin(after - before), Math.cos(after - before)) / 30 : 0;
-            const settle = 1 - Math.exp(-dt * 9);
-            const slowing = -push * Math.sign(sim.speed) > 260 && Math.abs(sim.speed) > 12;
-            sim.steer += (clamp(Math.atan(bend * WHEELBASE_METRES * perMetre), 0.55) - sim.steer) * settle;
-            sim.roll += (clamp((sim.speed * sim.speed * bend) / 15000, 0.085) - sim.roll) * settle;
-            sim.pitch += (clamp(-push / 26000, 0.045) - sim.pitch) * settle;
-            sim.brake += ((slowing ? 1 : 0) - sim.brake) * settle;
-
-            if (Math.abs(goal - sim.at) < 0.05 && Math.abs(sim.speed) < 0.4 && Math.abs(sim.pitch) + Math.abs(sim.roll) + sim.brake < 0.004) {
-              Object.assign(sim, { at: goal, speed: 0, roll: 0, pitch: 0, brake: 0 });
-              parked = true;
-            }
-            perMetre = draw();
-          };
-
-          const drive = (progress: number, jump: boolean) => {
+          const travel = (progress: number, jump: boolean) => {
             const { index, card: cardIndex, along } = place(progress);
-            goal = length * along;
             // Off screen or after a resize there is nothing to animate, so just be there.
-            if (jump) Object.assign(sim, { at: goal, speed: 0, steer: 0, roll: 0, pitch: 0, brake: 0 });
-            parked = false;
-            if (jump) perMetre = draw();
+            vehicle.go(length * along, jump);
 
             if (cardIndex !== shownCard) {
               shownCard = cardIndex;
@@ -334,21 +293,22 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
 
           const trigger = ScrollTrigger.create({
             trigger: track, start: "top top", end: "bottom bottom", scrub: true, invalidateOnRefresh: true,
-            onUpdate: (self) => drive(self.progress, false),
-            onRefresh: (self) => drive(self.progress, true),
+            onUpdate: (self) => travel(self.progress, false),
+            onRefresh: (self) => travel(self.progress, true),
           });
-          drive(trigger.progress, true);
-          gsap.ticker.add(step);
+          travel(trigger.progress, true);
+          gsap.ticker.add(vehicle.step);
 
-          const driveTo = (event: Event) => {
+          const goTo = (event: Event) => {
             const { index } = (event as CustomEvent<{ index: number }>).detail;
             if (index === shown) return;
             lenis.scrollTo(trigger.start + ((holdStart[index] + holdEnd[index]) / 2) * (trigger.end - trigger.start), { duration: 1.6 });
           };
-          window.addEventListener("portfolio:drive-to", driveTo);
+          window.addEventListener("portfolio:go-to", goTo);
           return () => {
-            gsap.ticker.remove(step);
-            window.removeEventListener("portfolio:drive-to", driveTo);
+            gsap.ticker.remove(vehicle.step);
+            window.removeEventListener("portfolio:go-to", goTo);
+            vehicle.clear();
           };
         }
       });

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { GitHubMark } from "@/components/ui/GitHubMark";
 import { Monogram } from "@/components/ui/Monogram";
 import { navItems, site } from "@/content/site";
 
@@ -75,13 +76,17 @@ export function Header() {
         <div className="rail-card rail-intro" data-rail-panel>
           <div className="rail-brand-row">
             <a className="rail-brand" data-rail-brand href="#hero" aria-label={`${site.name}, home`}><Monogram /></a>
-            <div className="rail-socials"><a href={site.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">in</a><a href={`mailto:${site.email}`} aria-label="Email">@</a></div>
+            <div className="rail-socials">
+              {site.linkedin && <a href={site.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">in</a>}
+              {site.github && <a data-rail-github href={site.github} target="_blank" rel="noreferrer" aria-label="GitHub"><GitHubMark /></a>}
+              <a href={`mailto:${site.email}`} aria-label="Email">@</a>
+            </div>
           </div>
           <p>{site.railIntro}</p>
         </div>
 
         <div className="rail-card rail-stats" data-rail-panel>
-          {site.stats.map((stat) => <div data-rail-stat={stat.id} key={stat.id}><strong>{stat.value}</strong><span>{stat.label}</span></div>)}
+          {site.headlines.map(({ id, title, text }) => <div data-rail-stat={id} key={id}><strong>{title}</strong><span>{text}</span></div>)}
         </div>
 
         <nav className="rail-card rail-nav" data-rail-panel>
@@ -104,7 +109,11 @@ export function Header() {
           <button onClick={() => setMenuOpen(false)} aria-label="Close menu">CLOSE ×</button>
           <div className="mobile-rail-menu__logo"><Monogram /></div>
           <nav>{navItems.map(([id, label], index) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}><span>0{index + 1}</span>{label}</a>)}</nav>
-          <a href={`mailto:${site.email}`}>{site.email} ↗</a>
+          <div className="mobile-rail-menu__links">
+            <a href={`mailto:${site.email}`}>{site.email} ↗</a>
+            {site.linkedin && <a href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>}
+            {site.github && <a href={site.github} target="_blank" rel="noreferrer">GitHub ↗</a>}
+          </div>
         </div>
       )}
     </>

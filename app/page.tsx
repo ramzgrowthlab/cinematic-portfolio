@@ -8,6 +8,7 @@ import { Hero } from "@/components/sections/Hero";
 import { Marquee } from "@/components/sections/Marquee";
 import { Recommendations } from "@/components/sections/Recommendations";
 import { Skills } from "@/components/sections/Skills";
+import { Welcome } from "@/components/sections/Welcome";
 import { Work } from "@/components/sections/Work";
 import { CommandMenu } from "@/components/ui/CommandMenu";
 import { site } from "@/content/site";
@@ -22,7 +23,7 @@ const person = {
     jobTitle: site.jobTitle,
     url: site.url,
     address: site.city,
-    sameAs: [site.linkedin].filter(Boolean),
+    sameAs: [site.linkedin, site.github].filter(Boolean).filter(Boolean),
   },
 };
 
@@ -30,6 +31,7 @@ export default function Home() {
   return (
     <div className="portfolio">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
+      <Welcome />
       <MotionProvider>
         <a className="skip-link" href="#main">Skip to content</a>
         <Header />

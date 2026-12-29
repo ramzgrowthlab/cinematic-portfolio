@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
+import { GitHubMark } from "@/components/ui/GitHubMark";
 import { Monogram } from "@/components/ui/Monogram";
 import { navItems, site } from "@/content/site";
 
@@ -34,7 +35,7 @@ export function Hero() {
           </nav>
         </div>
 
-        <div className="hero-portrait" data-hero-portrait>
+        <div className="hero-portrait" data-hero-portrait data-crop={site.portraitCrop}>
           <div className="hero-portrait__inner" data-hero-parallax>
             <Image src={site.portrait} alt={`Portrait of ${site.name}`} fill preload sizes="(max-width: 700px) 100vw, 62vw" />
           </div>
@@ -50,9 +51,17 @@ export function Hero() {
           </div>
         </div>
 
-        <dl className="hero-stats">
-          {site.stats.map((stat) => <div data-hero-stat={stat.id} key={stat.id}><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}
-        </dl>
+        <div className="hero-aside">
+          {site.github && (
+            <a className="hero-github" data-hero-github href={site.github} target="_blank" rel="noreferrer">
+              <i aria-hidden="true"><GitHubMark size={30} /></i>
+              <span><strong>GitHub</strong> <span>{site.github.replace(/\/+$/, "").split("/").pop()}</span></span>
+            </a>
+          )}
+          <ul className="hero-stats">
+            {site.headlines.map(({ id, title, text }) => <li data-hero-stat={id} key={id}><strong>{title}</strong> <span>{text}</span></li>)}
+          </ul>
+        </div>
 
         <div className="hero-flood" data-hero-flood aria-hidden="true" />
       </div>

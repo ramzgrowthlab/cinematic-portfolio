@@ -2,33 +2,67 @@
 
 [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-FFDD00?style=flat&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/ramz) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE) [![Next.js 16](https://img.shields.io/badge/Next.js-16-6f42c1?logo=nextdotjs&logoColor=white)](https://nextjs.org/) [![Build](https://img.shields.io/github/actions/workflow/status/ramzgrowthlab/cinematic-portfolio/ci.yml?branch=main&label=build)](https://github.com/ramzgrowthlab/cinematic-portfolio/actions/workflows/ci.yml)
 
-A free portfolio website template that tells your career as a scroll story. Visitors fly through a letter of your name, step through your case studies, then watch a 3D car drive to every place you have worked, on a real satellite map.
+A free portfolio website template that tells your career as a scroll story. Visitors get a hello in eight languages, fly through a letter of your name, step through your case studies, then travel to every place you have worked on a real satellite map. **You choose how they travel: by plane or by car.**
 
 **[See it live](https://seosearchlight.com/rameez-majeed)** on the portfolio it was made for.
 
 [![Use this template](https://img.shields.io/badge/Use_this_template-1a0f33?style=for-the-badge&logo=github)](https://github.com/ramzgrowthlab/cinematic-portfolio/generate)
 [![Deploy with Vercel](https://img.shields.io/badge/Deploy_to_Vercel-1a0f33?style=for-the-badge&logo=vercel)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Framzgrowthlab%2Fcinematic-portfolio)
 
-![The career map: a purple car on a road across a satellite map, with a card describing the current job](docs/images/career.jpg)
+![The template in motion: the welcome screen, the zoom through the name, a case study, and the plane crossing the career map](docs/images/preview.gif)
 
-| First screen | Case studies |
-| --- | --- |
-| ![The first screen, with a giant name behind a portrait](docs/images/hero.jpg) | ![A case study panel with a product drawing](docs/images/case-study.jpg) |
+## Plane or car?
 
-| Recommendations | On a phone |
+One word in [`content/site.ts`](content/site.ts) decides: `vehicle: "plane"` or `vehicle: "car"`.
+
+| `"plane"` | `"car"` |
 | --- | --- |
-| ![Recommendations on one screen, with a list of people and one full quote](docs/images/recommendations.jpg) | ![The career section on a phone, as a list of cards](docs/images/phone.jpg) |
+| ![A pilot in a purple plane flying between two cities on a satellite map](docs/images/career-plane.jpg) | ![A purple 3D car on a road across the same satellite map](docs/images/career-car.jpg) |
+| Flies in curves, tilts as it climbs, and turns round when you scroll back. A light picture, easy to replace with your own. | A 3D model that steers, leans into bends and brakes at every job. You can choose the paint. |
+
+## A closer look
+
+| Welcome screen | First screen |
+| --- | --- |
+| ![The word Hello on a dark purple screen](docs/images/welcome.jpg) | ![A giant name behind a portrait, with a GitHub card and two short claims](docs/images/hero.jpg) |
+
+| Case studies | How you work |
+| --- | --- |
+| ![A case study panel with a product drawing](docs/images/case-study.jpg) | ![Four rows that light up one by one](docs/images/approach.jpg) |
+
+| Skills and certificates | Recommendations |
+| --- | --- |
+| ![Skills grouped by discipline, with a slowly turning 3D shape](docs/images/skills.jpg) | ![A list of people beside one full quote](docs/images/recommendations.jpg) |
+
+| Contact | On a phone |
+| --- | --- |
+| ![The contact section, with quick facts for recruiters](docs/images/contact.jpg) | ![The first screen, career map and job cards on a phone](docs/images/phone.jpg) |
+
+Mira Halden and everything about her is invented, so you can see where your own words go.
+
+## Why it exists
+
+Most portfolios are a list: jobs, logos, links. This one began as the personal site of [Rameez Majeed](https://seosearchlight.com/rameez-majeed), a digital marketing specialist who has worked in India, Oman and the UK. A list did not show that journey, so the page became one.
+
+Three ideas shaped it:
+
+- **Say it plainly.** Every section heading tells a busy recruiter what the section is. The motion supports the words and never replaces them.
+- **Show the route.** Where you worked, and in what order, says something a list of dates cannot.
+- **Leave nobody out.** Phones, small windows and people who prefer less motion get a calm page with the same content.
+
+It suits designers, marketers, developers, consultants, and anyone whose career has moved between places.
 
 ## What you get
 
+- **A hello in eight languages.** It plays once per browser tab, and any click, key or scroll skips it.
 - **A zoom through your name.** The first screen flies into a letter and lands in your work.
+- **A sidebar that builds itself.** The menu, your two claims and your GitHub card fold into it as people scroll.
 - **Case studies that stack.** Each one fills the screen, plays a small demo, then opens into its own page.
-- **A car that drives your career.** It steers, leans into bends and brakes at every job. You only type the latitude and longitude, and the road draws itself.
+- **A map of your career.** You only type the latitude and longitude, and the route draws itself, by air or by road.
 - **Recommendations on one screen.** Every quote in full, one person at a time, with no long scroll.
-- **A calm version for everyone else.** Phones, small windows and people who prefer less motion get a simple, readable page.
-- **The practical parts.** Page titles, share images, a sitemap and a tab icon are made from your details.
+- **The practical parts.** Page titles, share images, a sitemap, a tab icon, a quick menu (Ctrl or Cmd + K) and profile details for search engines are made from your content.
 
-There is no database, no sign-in and no tracking.
+There is no database, no sign-in and no tracking, and the font is served from your own site.
 
 ## Quick start
 
@@ -56,6 +90,8 @@ Open [`content/site.ts`](content/site.ts). The first block holds your name, job 
 
 `heroWord` is the giant word on the first screen. Your first name is a good choice, and 3 to 8 letters looks best. The zoom flies through a letter with a straight stem (B, D, E, F, H, I, K, L, M, N, P, R or T), so names that have one work best.
 
+`headlines` are the two short claims on the first screen, `greetings` is the welcome screen, and `copy` holds the section headings. Set `github`, `linkedin` or `cv` to `""` to hide it everywhere, and empty `greetings` to switch the welcome screen off.
+
 ### 2. Your photo and CV
 
 Replace these files in `public/portfolio`, and keep the same file names:
@@ -63,10 +99,10 @@ Replace these files in `public/portfolio`, and keep the same file names:
 | File | What it is | Good size |
 | --- | --- | --- |
 | `portrait.webp` | You, with the background removed | 1200 x 1800, transparent |
-| `contact.webp` | The picture beside "Let's talk" | 1000 pixels wide, transparent |
+| `contact.webp` or `contact-car.webp` | The picture beside "Let's talk". It matches your plane or car | 1000 pixels wide, transparent |
 | `cv.pdf` | Your CV | Under 1 MB |
 
-No CV to share? Set `cv: ""` and the buttons disappear.
+For a head-to-toe photo, set `portraitCrop: "full"`.
 
 ### 3. Your career
 
@@ -84,14 +120,37 @@ Edit `milestones` in `content/site.ts`. To find `lat` and `lon`, right-click a p
   detail: "The longer version, behind Read more.",
   lat: 52.52,
   lon: 13.4,
-  via: [[46.8, 18.5]],
   label: { text: "Berlin", side: "right" },
 }
 ```
 
-`via` bends the road on the way to a stop. Leave it out for a gentle curve. If two jobs were in the same city, move one of them by a degree or two so the stops do not overlap.
+Two optional extras shape the way to a stop:
 
-### 4. Your part of the world
+- **Plane:** `bend: 0.3` makes that flight curve more. `0` is a straight line, and `0.22` is the default.
+- **Car:** `via: [[46.8, 18.5]]` takes the road through that point.
+
+If two jobs were in the same city, move one of them by a degree or two so the stops do not overlap.
+
+### 4. Your plane or your car
+
+Set `vehicle` in `content/site.ts` to `"plane"` or `"car"`.
+
+**The car** takes any colour: change `carPaint`.
+
+**The plane** is two pictures of the same size, 720 x 543, on transparent backgrounds: `plane.webp` without its propeller blades, and `plane-propeller.webp` with only the blades. Being separate is what lets them spin.
+
+**Want to be the pilot?** Give an AI image tool a photo of yourself and `plane.webp`, with a request like this:
+
+```text
+Redraw this plane with me as the pilot. Match my face, hair and skin tone from my photo.
+Keep the same plane, colours, side view and pose, with the nose pointing LEFT.
+Keep the whole plane in the frame, on a real transparent background.
+No text, shadow or propeller blades.
+```
+
+Save the result over `plane.webp` at the same size. If the propeller does not line up, adjust `.plane__propeller` in `app/globals.css`. Only use a photo of yourself, or of someone who has agreed.
+
+### 5. Your part of the world
 
 The map covers Europe, the Middle East, India and the northern half of Africa. For anywhere else, cut a new one from NASA's imagery:
 
@@ -101,7 +160,7 @@ npm run map -- --west -130 --east -60 --south 20 --north 55
 
 That example shows North America. The first run downloads a 27 MB original from NASA. Maps that cross the 180 degree line in the Pacific are not supported.
 
-### 5. Your case studies
+### 6. Your case studies
 
 Edit [`content/case-studies.ts`](content/case-studies.ts). Each entry becomes a panel on the home page and a page at `/work/your-slug`. Choose a `visual` for each:
 
@@ -114,17 +173,17 @@ Edit [`content/case-studies.ts`](content/case-studies.ts). Each entry becomes a 
 
 The drawings are there for work you cannot show. If the data is invented, say so in the caption.
 
-### 6. Recommendations
+### 7. Recommendations
 
 Edit `testimonials`. Paste the full quote, then copy your favourite part into `highlight`, exactly as it is written in the quote. Ask people before you publish their words or photo.
 
-### 7. Colours and font
+### 8. Colours and font
 
-The colours are at the top of [`app/globals.css`](app/globals.css), under `.portfolio`. Change `--purple`, `--aqua` and `--indigo-deep` first, because those three set the mood. The car has its own colour: `carPaint` in `content/site.ts`.
+The colours are at the top of [`app/globals.css`](app/globals.css), under `.portfolio`. Change `--purple`, `--aqua` and `--indigo-deep` first, because those three set the mood.
 
 To change the font, replace `archivo-variable.woff2` and the `@font-face` block at the top of the same file.
 
-### 8. Remove what you do not need
+### 9. Remove what you do not need
 
 Delete a section's line from [`app/page.tsx`](app/page.tsx), and its entry in `navItems` in `content/site.ts`.
 
@@ -153,10 +212,13 @@ Any host that runs Next.js works. Vercel is simply the shortest route.
 | `app` | The pages and the styles |
 | `components/sections` | One file per section |
 | `components/motion/MotionProvider.tsx` | All scroll scenes, in one commented file |
+| `components/motion/vehicles.ts` | How the plane flies and how the car drives |
 | `components/three` | The 3D car and the shape behind the skills |
 | `scripts/make-map.mjs` | The map maker |
 
-**The car.** Scrolling sets a target on the road. A small spring pulls the car towards it, so it speeds up, slows down and settles. Its direction, steering angle, lean and brake lights all come from that movement and from the curve of the road.
+**The plane and the car.** Scrolling sets a target on the route. A small spring pulls the vehicle towards it, so it speeds up, slows down and settles. The plane's tilt, height and direction come from that movement, and so do the car's steering, lean and brake lights. To add a third vehicle, a train or a boat, start in `vehicles.ts`.
+
+**The welcome screen.** A tiny script runs before the page is drawn, so there is no flash of the page behind it.
 
 **The two layouts.** Pinned scenes only run in windows at least 1100 pixels wide and 660 pixels high, for people who allow motion. That rule is written once in `globals.css` and once in `MotionProvider.tsx`, and the two must match.
 
@@ -166,8 +228,9 @@ Built with [Next.js](https://nextjs.org/), [React](https://react.dev/), [Three.j
 
 | What you see | What to do |
 | --- | --- |
-| No car and no zoom, only cards | Make the window larger than 1100 x 660, and check that your system is not set to reduce motion |
+| No zoom and no moving plane or car, only cards | Make the window larger than 1100 x 660, and check that your system is not set to reduce motion |
 | A flat picture of the car instead of the 3D one | The browser has WebGL turned off. The picture is the backup |
+| The welcome screen does not play again | It plays once per browser tab. Open a new tab |
 | A stop is off the map | Check that `lat` and `lon` are the right way round, or make a map that covers it |
 | The highlighted sentence is not bold | `highlight` must match the quote letter for letter |
 | Share links show the wrong address | Set `url` in `content/site.ts` |
@@ -176,7 +239,7 @@ Built with [Next.js](https://nextjs.org/), [React](https://react.dev/), [Three.j
 
 The code is [MIT licensed](LICENSE): use it, change it and share it, for work or for yourself.
 
-The car is based on [Car Concept](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept) by Eric Chadwick, Darmstadt Graphics Group ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), so its credit has to stay if you keep the car. The satellite imagery is NASA Blue Marble. Full list: [THIRD_PARTY.md](THIRD_PARTY.md).
+The car is based on [Car Concept](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept) by Eric Chadwick, Darmstadt Graphics Group ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), so its credit has to stay if you use the car. The page shows it for you. The pilot and plane are an AI-generated illustration that comes with the template. The satellite imagery is NASA Blue Marble. Full list: [THIRD_PARTY.md](THIRD_PARTY.md).
 
 ## Made by
 

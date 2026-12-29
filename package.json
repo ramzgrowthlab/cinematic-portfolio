@@ -1,7 +1,7 @@
 {
   "name": "cinematic-portfolio",
-  "version": "1.0.0",
-  "description": "A scroll-driven portfolio template with a 3D car that drives through your career on a real satellite map.",
+  "version": "2.0.0",
+  "description": "A scroll-driven portfolio template. Fly a plane or drive a 3D car through your career on a real satellite map.",
   "license": "MIT",
   "private": true,
   "repository": { "type": "git", "url": "git+https://github.com/ramzgrowthlab/cinematic-portfolio.git" },

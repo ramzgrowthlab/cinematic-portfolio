@@ -52,7 +52,7 @@ export function Recommendations() {
 
   return (
     <section className="recs rail-layout" id="recommendations" aria-labelledby="recs-title" data-recs>
-      <h2 id="recs-title" data-reveal>{copy.recommendations}</h2>
+      <h2 id="recs-title" data-reveal>{copy.recommendations[0]}<br />{copy.recommendations[1]}</h2>
       <div className="recs__body">
         <div className="recs__people" role="tablist" aria-labelledby="recs-title" onKeyDown={onKey} style={{ "--active": active } as CSSProperties}>
           <span className="recs__marker" aria-hidden="true" />

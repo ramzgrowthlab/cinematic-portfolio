@@ -2,20 +2,23 @@
 
 import Image from "next/image";
 import { useState, type CSSProperties } from "react";
-import { JourneyVehicle } from "@/components/sections/JourneyVehicle";
-import { MAP, PHOTO, PLACES, ROUTE, STOPS, type Point } from "@/content/map";
-import { copy, milestones } from "@/content/site";
+import { JourneyVehicle, LaneVehicle } from "@/components/sections/JourneyVehicle";
+import { MAP, PHOTO, PLACES, REST, ROUTE, STOPS, type Point } from "@/content/map";
+import { copy, milestones, site } from "@/content/site";
 
 const at = ([x, y]: Point): CSSProperties => ({ left: `${(x / MAP.width) * 100}%`, top: `${(y / MAP.height) * 100}%` });
-/* MotionProvider owns the scroll position, so ask it to drive to a stop. */
-const driveTo = (index: number) => window.dispatchEvent(new CustomEvent("portfolio:drive-to", { detail: { index } }));
+/* MotionProvider owns the scroll position, so ask it to travel to a stop. */
+const goTo = (index: number) => window.dispatchEvent(new CustomEvent("portfolio:go-to", { detail: { index } }));
+
+const byCar = site.vehicle === "car";
+const end = STOPS[STOPS.length - 1];
 
 export function CareerMap() {
   const [open, setOpen] = useState<number | null>(null);
-  const sizes = { "--stops": milestones.length, "--map-ratio": MAP.width / MAP.height } as CSSProperties;
+  const sizes = { "--stops": milestones.length, "--map-ratio": MAP.width / MAP.height, "--rest-x": `${(REST[0] / MAP.width) * 100}%`, "--rest-y": `${(REST[1] / MAP.height) * 100}%` } as CSSProperties;
 
   return (
-    <section className="career" id="about" aria-labelledby="career-title" style={sizes}>
+    <section className="career" id="about" data-vehicle={site.vehicle} aria-labelledby="career-title" style={sizes}>
       <div className="career-intro rail-layout">
         <h2 id="career-title">{copy.career[0]}<br /><em>{copy.career[1]}</em></h2>
         <p>{copy.careerIntro}</p>
@@ -30,10 +33,19 @@ export function CareerMap() {
               style={{ left: `${PHOTO.left}%`, top: `${PHOTO.top}%`, width: `${PHOTO.scale}%` }} sizes="(min-width: 1100px) 135vw, 165vw"
             />
             <svg viewBox={`0 0 ${MAP.width} ${MAP.height}`} aria-hidden="true">
-              <path className="career-road" d={ROUTE} />
-              <path className="career-road__tarmac" d={ROUTE} />
-              <path className="career-road__lane" d={ROUTE} />
-              <path className="career-road__driven" d={ROUTE} data-career-route />
+              {byCar ? (
+                <>
+                  <path className="career-road" d={ROUTE} />
+                  <path className="career-road__tarmac" d={ROUTE} />
+                  <path className="career-road__lane" d={ROUTE} />
+                  <path className="career-road__driven" d={ROUTE} data-career-route />
+                </>
+              ) : (
+                <>
+                  <path className="career-path" d={ROUTE} />
+                  <path className="career-path__flown" d={ROUTE} data-career-route />
+                </>
+              )}
             </svg>
             {PLACES.map((place) => <span className="career-place" data-align={place.side} style={at(place.at)} key={place.text} aria-hidden="true">{place.text}</span>)}
             {milestones.map((item, index) => (
@@ -43,17 +55,17 @@ export function CareerMap() {
                 type="button"
                 key={item.period}
                 data-career-stop
-                aria-label={`Drive to ${item.company}, ${item.period}`}
-                onClick={() => driveTo(index)}
+                aria-label={`Go to ${item.company}, ${item.period}`}
+                onClick={() => goTo(index)}
               />
             ))}
             <JourneyVehicle />
-            <p className="career-finish" data-career-finish style={at(STOPS[STOPS.length - 1])}>{copy.careerFinish}</p>
+            <p className="career-finish" data-career-finish data-side={end[0] > MAP.width * 0.6 ? "left" : "right"} style={at(end)}>{copy.careerFinish}</p>
           </div>
 
           <ol className="career-cards" data-career-cards>
             <li className="career-lane" aria-hidden="true">
-              <span data-career-lane-car><Image src="/portfolio/car-top.webp" alt="" width={224} height={320} sizes="40px" /></span>
+              <span data-career-lane-vehicle><LaneVehicle /></span>
             </li>
             {milestones.map((item, index) => (
               <li className="career-card" key={item.period} data-career-card data-active={index === 0 ? "true" : undefined}>
@@ -66,7 +78,7 @@ export function CareerMap() {
                   type="button"
                   aria-expanded={open === index}
                   aria-controls={`career-text-${index}`}
-                  onFocus={() => driveTo(index)}
+                  onFocus={() => goTo(index)}
                   onClick={() => setOpen(open === index ? null : index)}
                 >
                   {open === index ? "Show less" : "Read more"}
@@ -74,8 +86,11 @@ export function CareerMap() {
               </li>
             ))}
           </ol>
-          {/* The car's licence asks for this credit, so keep it if you keep the car. */}
-          <p className="career-credit">Satellite imagery: NASA Blue Marble. Car: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noreferrer">Car Concept</a> by Eric Chadwick / DGG (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>, modified)</p>
+          <p className="career-credit">
+            Satellite imagery: NASA Blue Marble
+            {/* The car's licence asks for this credit, so it appears whenever the car does. */}
+            {byCar && <>. Car: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noreferrer">Car Concept</a> by Eric Chadwick / DGG (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>, modified)</>}
+          </p>
         </div>
       </div>
     </section>

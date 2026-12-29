@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { contactFacts, copy, faqs, site } from "@/content/site";
 
+const picture = site.contactImage || (site.vehicle === "car" ? "/portfolio/contact-car.webp" : "/portfolio/contact.webp");
+
 export function Contact() {
   return (
     <section className="contact rail-layout" id="contact" aria-labelledby="contact-title">
@@ -11,9 +13,10 @@ export function Contact() {
             <a className="btn btn--dark btn--large" data-magnetic href={`mailto:${site.email}`}>{site.callToAction}</a>
             {site.cv && <a className="btn btn--line btn--large" data-magnetic href={site.cv} download>Download CV</a>}
             {site.linkedin && <a className="btn btn--line btn--large" data-magnetic href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}
+            {site.github && <a className="btn btn--line btn--large" data-magnetic href={site.github} target="_blank" rel="noreferrer">GitHub</a>}
           </div>
         </div>
-        <Image className="contact-avatar" src={site.contactImage} alt="" width={1000} height={588} sizes="(max-width: 900px) 60vw, 34vw" data-contact-avatar />
+        <Image className="contact-avatar" src={picture} alt="" width={1000} height={588} sizes="(max-width: 900px) 60vw, 34vw" data-contact-avatar />
       </div>
 
       <dl className="contact-facts" data-reveal>

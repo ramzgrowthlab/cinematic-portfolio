@@ -12,7 +12,7 @@ import { copy, moreWork } from "@/content/site";
 export function Work() {
   return (
     <section className="work" id="projects">
-      <header className="work-intro" data-reveal>
+      <header className="work-intro" data-work-intro>
         <h2>{copy.work[0]}<br /><em>{copy.work[1]}</em></h2>
         <p>{copy.workIntro}</p>
       </header>

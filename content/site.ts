@@ -13,11 +13,16 @@ export const site = {
   jobTitle: "Product designer",
   city: "Edinburgh, UK",
   email: "hello@example.com",
+  /** Full profile links. Set either to "" to hide it everywhere. */
   linkedin: "https://www.linkedin.com/",
+  github: "https://github.com/octocat",
   /** Files in the public folder. Set cv to "" to hide the CV buttons. */
   cv: "/portfolio/cv.pdf",
   portrait: "/portfolio/portrait.webp",
-  contactImage: "/portfolio/contact.webp",
+  /** "close" for head and shoulders, "full" for a head-to-toe photo. */
+  portraitCrop: "close" as "close" | "full",
+  /** Picture beside "Let's talk". Leave empty to match your plane or car. */
+  contactImage: "",
 
   title: "Mira Halden - Product designer",
   description: "Replace this with one or two sentences for search results: what you do, who for, and where you are based.",
@@ -27,29 +32,43 @@ export const site = {
   intro: "This is placeholder text. Say what you do in one sentence, and what you want people to do next.",
   railIntro: "One line about you that stays on screen while people scroll. Keep it under 25 words.",
   callToAction: "Discuss a role",
-  /** Two numbers you can stand behind. They fly into the side rail on scroll. */
-  stats: [
-    { id: "projects", value: "12", label: "Example projects" },
-    { id: "years", value: "9+", label: "Years of experience" },
-  ],
-
-  /** Car colour on the career map. Any CSS hex colour. */
+  /** What travels your career map: "plane" (a pilot, flying in arcs) or "car" (3D, on a road). */
+  vehicle: "plane" as "plane" | "car",
+  /** The car's colour. Any CSS hex colour. The plane is a picture: see the README to make your own. */
   carPaint: "#3f12b4",
+
+  /** Two short claims. Keep each title to one word. They fly into the side rail on scroll. */
+  headlines: [
+    { id: "craft", title: "Designer", text: "of calm, useful products" },
+    { id: "build", title: "Builder", text: "of prototypes that ship" },
+  ],
 };
+
+/** The welcome screen, once per browser tab: [language code, word]. Leave empty to switch it off. */
+export const greetings: [string, string][] = [
+  ["en", "Hello"],
+  ["fr", "Bonjour"],
+  ["it", "Ciao"],
+  ["es", "Hola"],
+  ["de", "Guten Tag"],
+  ["ja", "こんにちは"],
+  ["ar", "مرحبا"],
+  ["hi", "नमस्ते"],
+];
 
 /** Section headings. Two-part headings show the second part in the accent colour. */
 export const copy = {
-  work: ["Built with care,", "made to be used."],
+  work: ["Products", "I've designed."],
   workIntro: "Four example projects. Each one starts with a real problem, because that is what people remember.",
   moreWork: "Also built",
   approach: ["How I work", "with new tools."],
   approachIntro: "Use this section for what makes your way of working different.",
   gate: "Nothing ships without a human.",
-  career: ["Five cities.", "One long drive."],
-  careerIntro: "Keep scrolling and the car drives through every job, in order.",
+  career: ["Where I've worked,", "and what I did there."],
+  careerIntro: "Five jobs in five cities. Keep scrolling to travel through them in order.",
   careerFinish: "Open to the next challenge",
-  skills: ["The full toolkit,", "in one place."],
-  recommendations: "In their words.",
+  skills: ["Design, research and code skills,", "backed by certificates."],
+  recommendations: ["What people say", "about working with me."],
   contact: ["Hiring?", "Let's talk."],
   faq: "Quick answers",
 } as const;
@@ -74,10 +93,12 @@ export type Milestone = {
   location: string;
   text: string;
   detail: string;
-  /** Where the car stops. Find both numbers by right-clicking a place in any online map. */
+  /** Where the plane or car stops. Find both numbers by right-clicking a place in any online map. */
   lat: number;
   lon: number;
-  /** Optional [lat, lon] points to bend the road through on the way TO this stop. */
+  /** Plane only, optional: how far the flight TO this stop curves. 0 is straight, 0.22 is the default. */
+  bend?: number;
+  /** Car only, optional: [lat, lon] points to bend the road through on the way TO this stop. */
   via?: [number, number][];
   /** Optional name on the map, and which side of the stop it sits on. */
   label?: { text: string; side: "left" | "right" | "above" | "below" };
@@ -96,7 +117,7 @@ export const milestones: Milestone[] = [
     detail: "The longer version, shown when someone presses Read more. Two or three sentences about what you learned and what changed because you were there.",
     lat: 12.97,
     lon: 77.59,
-    label: { text: "Bengaluru", side: "above" },
+    label: { text: "Bengaluru", side: "below" },
   },
   {
     year: "2017",
@@ -105,7 +126,7 @@ export const milestones: Milestone[] = [
     jobTitle: "Product designer",
     company: "Example Airline",
     location: "Dubai, UAE",
-    text: "The car follows a road drawn through your own stops. You only give it latitude and longitude.",
+    text: "The route is drawn through your own stops. You only give it latitude and longitude.",
     detail: "Moving to a new city, a new team or a new subject? This is the place to say why. People remember the reason more than the job title.",
     lat: 25.2,
     lon: 55.27,
@@ -124,7 +145,7 @@ export const milestones: Milestone[] = [
     lat: 41.01,
     lon: 28.98,
     via: [[28.5, 43]],
-    label: { text: "Istanbul", side: "right" },
+    label: { text: "Istanbul", side: "below" },
   },
   {
     year: "2021",
