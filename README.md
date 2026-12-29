@@ -9,7 +9,7 @@ A free portfolio website template that tells your career as a scroll story. Visi
 [![Use this template](https://img.shields.io/badge/Use_this_template-1a0f33?style=for-the-badge&logo=github)](https://github.com/ramzgrowthlab/cinematic-portfolio/generate)
 [![Deploy with Vercel](https://img.shields.io/badge/Deploy_to_Vercel-1a0f33?style=for-the-badge&logo=vercel)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Framzgrowthlab%2Fcinematic-portfolio)
 
-![The template in motion: the welcome screen, the zoom through the name, a case study, and the plane crossing the career map](docs/images/preview.gif)
+![The template in motion: the welcome screen, the zoom through the name, case studies, the career map by plane and by car, skills, recommendations, contact and the phone view](docs/images/preview.gif)
 
 ## Plane or car?
 
