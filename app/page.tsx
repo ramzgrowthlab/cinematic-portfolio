@@ -23,7 +23,7 @@ const person = {
     jobTitle: site.jobTitle,
     url: site.url,
     address: site.city,
-    sameAs: [site.linkedin, site.github].filter(Boolean).filter(Boolean),
+    sameAs: [site.linkedin, site.github].filter(Boolean),
   },
 };
 
